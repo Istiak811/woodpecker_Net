@@ -10,6 +10,15 @@ import {
   Trash2,
 } from "lucide-react";
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
 import type { UserDocument } from "@/types/documents";
 
 import { formatFileSize } from "@/lib/utils/format-file-size";
@@ -68,6 +77,9 @@ export function DocumentList({ documents }: DocumentListProps) {
     );
   };
 
+  const [documentToRemove, setDocumentToRemove] = useState<UserDocument | null>(
+    null,
+  );
   return (
     <div className="space-y-4">
       <input
@@ -195,7 +207,7 @@ export function DocumentList({ documents }: DocumentListProps) {
               {/* Remove */}
               <button
                 type="button"
-                onClick={() => handleRemove(document.id)}
+                onClick={() => setDocumentToRemove(document)}
                 className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium text-destructive"
               >
                 <Trash2 className="h-4 w-4" />
@@ -283,6 +295,52 @@ export function DocumentList({ documents }: DocumentListProps) {
             )}
         </div>
       )}
+      <Dialog
+        open={!!documentToRemove}
+        onOpenChange={(open) => {
+          if (!open) {
+            setDocumentToRemove(null);
+          }
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Remove document?</DialogTitle>
+
+            <DialogDescription>
+              Are you sure you want to remove{" "}
+              <span className="font-medium text-foreground">
+                {documentToRemove?.fileName}
+              </span>
+              ? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+
+          <DialogFooter>
+            <button
+              type="button"
+              onClick={() => setDocumentToRemove(null)}
+              className="rounded-md border px-4 py-2 text-sm font-medium"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (documentToRemove) {
+                  handleRemove(documentToRemove.id);
+                }
+
+                setDocumentToRemove(null);
+              }}
+              className="rounded-md bg-destructive px-4 py-2 text-sm font-medium text-white"
+            >
+              Remove
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

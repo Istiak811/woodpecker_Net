@@ -1,8 +1,10 @@
+import { Payment } from "./billing";
+import { ComplaintStatus } from "./complaint";
+import { Notice } from "./notice";
+
 export type ConnectionStatus = "connected" | "disconnected" | "suspended";
 
 export type PaymentStatus = "paid" | "pending" | "failed";
-
-export type ComplaintStatus = "open" | "in-progress" | "resolved";
 
 export interface ConnectionInfo {
   status: ConnectionStatus;
@@ -18,21 +20,6 @@ export interface BillingInfo {
 
 export interface ComplaintSummary {
   openCount: number;
-}
-
-export interface Notice {
-  id: number;
-  title: string;
-  description: string;
-  date: string;
-}
-
-export interface Payment {
-  id: number;
-  date: string;
-  amount: number;
-  status: PaymentStatus;
-  invoice: string;
 }
 
 export interface Complaint {
