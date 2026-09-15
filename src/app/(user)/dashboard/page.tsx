@@ -1,12 +1,14 @@
 import { dashboardData } from "@/data/dashboard";
 
-import { ConnectionCard } from "@/components/dashboard/connection-card";
-import { BillingCard } from "@/components/dashboard/billing-card";
-import { ComplaintCard } from "@/components/dashboard/complaint-card";
+// import { ConnectionCard } from "@/components/dashboard/connection-card";
+// import { BillingCard } from "@/components/dashboard/billing-card";
+// import { ComplaintCard } from "@/components/dashboard/complaint-card";
 import { NoticeCard } from "@/components/dashboard/notice-card";
 import { PaymentHistory } from "@/components/dashboard/payment-history";
 import { RecentComplaints } from "@/components/dashboard/recent-complaints";
 import { DashboardSummary } from "@/components/dashboard/dashboard-summary";
+import { QuickActions } from "@/components/dashboard/quick-actions";
+import { RecentActivity } from "@/components/dashboard/recent-activity";
 
 export default function DashboardPage() {
   return (
@@ -19,8 +21,10 @@ export default function DashboardPage() {
           Welcome back to Woodpecker Net.
         </p>
       </div>
-      
+
       <DashboardSummary data={dashboardData} />
+      <QuickActions />
+      <RecentActivity data={dashboardData} />
 
       {/* Notice */}
       {dashboardData.notices.length > 0 && (

@@ -23,6 +23,8 @@ export interface ComplaintSummary {
 }
 
 export interface Complaint {
+  subject: ReactNode;
+  createdAt: ReactNode;
   id: number;
   title: string;
   date: string;

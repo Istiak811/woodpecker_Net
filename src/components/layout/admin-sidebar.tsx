@@ -1,22 +1,11 @@
 "use client";
 
-import * as React from "react";
-
-import {
-  LayoutDashboard,
-  Users,
-  CreditCard,
-  MessageSquareWarning,
-  HardHat,
-  Bell,
-  Settings,
-  LogOut,
-} from "lucide-react";
+import Link from "next/link";
+import { AlertCircle, CreditCard, LayoutDashboard, Users } from "lucide-react";
 
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -28,52 +17,32 @@ import {
 const adminNavigation = [
   {
     title: "Dashboard",
+    href: "/admin/dashboard",
     icon: LayoutDashboard,
   },
   {
     title: "Users",
+    href: "/admin/users",
     icon: Users,
   },
   {
     title: "Billing",
+    href: "/admin/billing",
     icon: CreditCard,
   },
   {
     title: "Complaints",
-    icon: MessageSquareWarning,
-  },
-  {
-    title: "Technicians",
-    icon: HardHat,
-  },
-  {
-    title: "Notices",
-    icon: Bell,
+    href: "/admin/complaints",
+    icon: AlertCircle,
   },
 ];
 
-export function AdminSidebar(
-  props: React.ComponentProps<typeof Sidebar>
-) {
+export function AdminSidebar() {
   return (
-    <Sidebar {...props}>
-      <div className="flex h-16 items-center border-b px-4">
-        <div>
-          <h1 className="text-lg font-bold">
-            Woodpecker Net
-          </h1>
-
-          <p className="text-xs text-muted-foreground">
-            Administration
-          </p>
-        </div>
-      </div>
-
+    <Sidebar>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>
-            Administration
-          </SidebarGroupLabel>
+          <SidebarGroupLabel>Woodpecker Net</SidebarGroupLabel>
 
           <SidebarGroupContent>
             <SidebarMenu>
@@ -81,11 +50,15 @@ export function AdminSidebar(
                 const Icon = item.icon;
 
                 return (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton tooltip={item.title}>
-                      <Icon />
-                      <span>{item.title}</span>
-                    </SidebarMenuButton>
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      render={
+                        <Link href={item.href}>
+                          <Icon />
+                          <span>{item.title}</span>
+                        </Link>
+                      }
+                    />
                   </SidebarMenuItem>
                 );
               })}
@@ -93,24 +66,6 @@ export function AdminSidebar(
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-
-      <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton>
-              <Settings />
-              <span>Settings</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-
-          <SidebarMenuItem>
-            <SidebarMenuButton type="button">
-              <LogOut />
-              <span>Logout</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
     </Sidebar>
   );
 }
