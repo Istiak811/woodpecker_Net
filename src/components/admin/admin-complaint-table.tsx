@@ -17,15 +17,15 @@ import type { AdminComplaint, Manpower } from "@/types/admin-complaint";
 interface AdminComplaintTableProps {
   complaints: AdminComplaint[];
   manpower: Manpower[];
+  onUpdateComplaint: (updatedComplaint: AdminComplaint) => void;
 }
 
 export function AdminComplaintTable({
   complaints,
   manpower,
+  onUpdateComplaint,
 }: AdminComplaintTableProps) {
   const [search, setSearch] = useState("");
-  const [complaintList, setComplaintList] =
-    useState<AdminComplaint[]>(complaints);
   const [selectedComplaint, setSelectedComplaint] =
     useState<AdminComplaint | null>(null);
 
@@ -38,10 +38,10 @@ export function AdminComplaintTable({
     const searchTerm = search.toLowerCase().trim();
 
     if (!searchTerm) {
-      return complaintList;
+      return complaints;
     }
 
-    return complaintList.filter((complaint) => {
+    return complaints.filter((complaint) => {
       return (
         complaint.customerId.toLowerCase().includes(searchTerm) ||
         complaint.customerName.toLowerCase().includes(searchTerm) ||
@@ -49,7 +49,7 @@ export function AdminComplaintTable({
         complaint.category.toLowerCase().includes(searchTerm)
       );
     });
-  }, [complaintList, search]);
+  }, [complaints, search]);
 
   const getManpowerName = (manpowerId?: number) => {
     if (!manpowerId) {
@@ -94,26 +94,43 @@ export function AdminComplaintTable({
       return;
     }
 
-    setComplaintList((currentComplaints) =>
-      currentComplaints.map((complaint) => {
-        if (complaint.id !== selectedComplaint.id) {
-          return complaint;
-        }
-
-        return {
-          ...complaint,
-          assignedManpowerId:
-            selectedManpowerId === "" ? undefined : selectedManpowerId,
-          status: selectedStatus,
-        };
-      }),
-    );
+    onUpdateComplaint({
+      ...selectedComplaint,
+      assignedManpowerId:
+        selectedManpowerId === "" ? undefined : selectedManpowerId,
+      status: selectedStatus,
+    });
 
     setSelectedComplaint(null);
     setSelectedManpowerId("");
     setSelectedStatus("open");
   };
 
+  // const handleStatusChange = (
+  //   complaintId: number,
+  //   status: AdminComplaint["status"],
+  // ) => {
+  //   const complaint = complaints.find((item) => item.id === complaintId);
+
+  //   if (!complaint) return;
+
+  //   onUpdateComplaint({
+  //     ...complaint,
+  //     status,
+  //   });
+  // };
+
+  // const handleAssignManpower = (complaintId: number, manpowerId: number) => {
+  //   const complaint = complaints.find((item) => item.id === complaintId);
+
+  //   if (!complaint) return;
+
+  //   onUpdateComplaint({
+  //     ...complaint,
+  //     assignedManpowerId: manpowerId,
+  //     status: "in-progress",
+  //   });
+  // };
   return (
     <div className="rounded-xl border bg-card">
       {/* Header */}

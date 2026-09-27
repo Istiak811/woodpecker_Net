@@ -1,7 +1,16 @@
+"use client"
+
 import { AdminComplaintTable } from "@/components/admin/admin-complaint-table";
-import { adminComplaintData } from "@/data/admin-complaint";
+import { useAdminData } from "@/components/admin/admin-data-provider";
+import { AdminComplaint } from "@/types/admin-complaint";
 
 export default function AdminComplaintPage() {
+  const {
+  complaints,
+  setComplaints,
+  manpower,
+  handleUpdateComplaint,
+} = useAdminData();
   return (
     <div className="w-full min-w-0 flex-1 space-y-6 p-4 sm:p-6">
       <div>
@@ -11,8 +20,9 @@ export default function AdminComplaintPage() {
         </p>
       </div>
       <AdminComplaintTable
-        complaints={adminComplaintData.complaints}
-        manpower={adminComplaintData.manpower}
+        complaints={complaints}
+        manpower={manpower}
+        onUpdateComplaint={handleUpdateComplaint}
       />
     </div>
   );

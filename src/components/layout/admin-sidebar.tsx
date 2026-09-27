@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { AlertCircle, CreditCard, LayoutDashboard, Users } from "lucide-react";
+import {
+  AlertCircle,
+  CreditCard,
+  HardHat,
+  LayoutDashboard,
+  Users,
+} from "lucide-react";
 
 import {
   Sidebar,
@@ -34,6 +40,11 @@ const adminNavigation = [
     title: "Complaints",
     href: "/admin/complaints",
     icon: AlertCircle,
+  },
+  {
+    title: "Manpower",
+    href: "/admin/manpower",
+    icon: HardHat,
   },
 ];
 
