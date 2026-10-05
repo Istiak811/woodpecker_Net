@@ -12,9 +12,7 @@ interface UserTableProps {
   users: User[];
 }
 
-export function UserTable({
-  users,
-}: UserTableProps) {
+export function UserTable({ users }: UserTableProps) {
   const [search, setSearch] = useState("");
 
   const filteredUsers = useMemo(() => {
@@ -25,12 +23,7 @@ export function UserTable({
     }
 
     return users.filter((user) =>
-      [
-        user.customerId,
-        user.fullName,
-        user.email,
-        user.phone,
-      ]
+      [user.customerId, user.fullName, user.email, user.phone]
         .join(" ")
         .toLowerCase()
         .includes(searchTerm),
@@ -44,11 +37,10 @@ export function UserTable({
         <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 
         <input
+          id="user-search"
           type="text"
           value={search}
-          onChange={(event) =>
-            setSearch(event.target.value)
-          }
+          onChange={(event) => setSearch(event.target.value)}
           placeholder="Search users..."
           className="h-10 w-full rounded-md border bg-background pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-ring"
         />
@@ -59,53 +51,30 @@ export function UserTable({
         <table className="min-w-[900px] w-full text-sm">
           <thead>
             <tr className="border-b bg-muted/50">
-              <th className="px-4 py-3 text-left font-medium">
-                Customer ID
-              </th>
+              <th className="px-4 py-3 text-left font-medium">Customer ID</th>
 
-              <th className="px-4 py-3 text-left font-medium">
-                Name
-              </th>
+              <th className="px-4 py-3 text-left font-medium">Name</th>
 
-              <th className="px-4 py-3 text-left font-medium">
-                Phone
-              </th>
+              <th className="px-4 py-3 text-left font-medium">Phone</th>
 
-              <th className="px-4 py-3 text-left font-medium">
-                Package
-              </th>
+              <th className="px-4 py-3 text-left font-medium">Package</th>
 
-              <th className="px-4 py-3 text-left font-medium">
-                Bill
-              </th>
+              <th className="px-4 py-3 text-left font-medium">Bill</th>
 
-              <th className="px-4 py-3 text-left font-medium">
-                Status
-              </th>
+              <th className="px-4 py-3 text-left font-medium">Status</th>
 
-              <th className="px-4 py-3 text-right font-medium">
-                Action
-              </th>
+              <th className="px-4 py-3 text-right font-medium">Action</th>
             </tr>
           </thead>
 
           <tbody>
             {filteredUsers.map((user) => (
-              <tr
-                key={user.id}
-                className="border-b last:border-0"
-              >
-                <td className="px-4 py-3 font-medium">
-                  {user.customerId}
-                </td>
+              <tr key={user.id} className="border-b last:border-0">
+                <td className="px-4 py-3 font-medium">{user.customerId}</td>
 
-                <td className="px-4 py-3">
-                  {user.fullName}
-                </td>
+                <td className="px-4 py-3">{user.fullName}</td>
 
-                <td className="px-4 py-3">
-                  {user.phone}
-                </td>
+                <td className="px-4 py-3">{user.phone}</td>
 
                 <td className="px-4 py-3">
                   <div>
@@ -120,14 +89,10 @@ export function UserTable({
                 <td className="px-4 py-3">
                   <Badge
                     variant={
-                      user.billStatus === "paid"
-                        ? "default"
-                        : "destructive"
+                      user.billStatus === "paid" ? "default" : "destructive"
                     }
                   >
-                    {user.billStatus === "paid"
-                      ? "Paid"
-                      : "Unpaid"}
+                    {user.billStatus === "paid" ? "Paid" : "Unpaid"}
                   </Badge>
                 </td>
 

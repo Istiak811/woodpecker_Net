@@ -2,6 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 import { Badge } from "@/components/ui/badge";
 import type { Manpower } from "@/types/admin-complaint";
@@ -19,6 +27,7 @@ export function ManpowerTable({
   onDeleteManpower,
 }: ManpowerTableProps) {
   const [search, setSearch] = useState("");
+  const [memberToDelete, setMemberToDelete] = useState<Manpower | null>(null);
 
   const filteredManpower = useMemo(() => {
     const searchTerm = search.toLowerCase().trim();
@@ -70,7 +79,7 @@ export function ManpowerTable({
       </div>
 
       <div className="min-w-0 overflow-x-auto rounded-md border">
-        <table className="w-full min-w-[900px] text-sm">
+        <table className="w-full min-w-225 text-sm">
           <thead className="bg-muted/50">
             <tr className="text-left">
               <th className="p-3 font-medium">Staff ID</th>
@@ -110,7 +119,6 @@ export function ManpowerTable({
                       className="h-9 rounded-md border bg-background px-2 text-sm"
                     >
                       <option value="available">Available</option>
-                      <option value="assigned">Assigned</option>
                       <option value="busy">Busy</option>
                     </select>
                   </td>
@@ -118,7 +126,8 @@ export function ManpowerTable({
                     <Button
                       variant="destructive"
                       size="sm"
-                      onClick={() => onDeleteManpower(person.id)}
+                      onClick={() => setMemberToDelete(person)}
+                      className="focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       Delete
                     </Button>
@@ -131,13 +140,54 @@ export function ManpowerTable({
                   colSpan={6}
                   className="p-8 text-center text-muted-foreground"
                 >
-                  No staff members found.
+                  {search.trim()
+                    ? "No staff members match your search."
+                    : "No manpower members have been added yet."}
                 </td>
               </tr>
             )}
           </tbody>
         </table>
       </div>
+      <Dialog
+        open={memberToDelete !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setMemberToDelete(null);
+          }
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete manpower member?</DialogTitle>
+
+            <DialogDescription>
+              Are you sure you want to delete{" "}
+              <strong>{memberToDelete?.name}</strong>? This action cannot be
+              undone.
+            </DialogDescription>
+          </DialogHeader>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setMemberToDelete(null)}>
+              Cancel
+            </Button>
+
+            <Button
+              variant="destructive"
+              onClick={() => {
+                if (!memberToDelete) return;
+
+                onDeleteManpower(memberToDelete.id);
+                setMemberToDelete(null);
+              }}
+              className="focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              Confirm Delete
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

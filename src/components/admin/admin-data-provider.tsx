@@ -118,6 +118,23 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     );
   };
 
+  if (!isLoaded) {
+  return (
+<div className="flex min-h-screen items-center justify-center">
+  <div className="flex flex-col items-center gap-3">
+    <div
+      className="size-8 animate-spin rounded-full border-4 border-muted border-t-primary"
+      aria-label="Loading"
+    />
+
+    <p className="text-sm text-muted-foreground">
+      Loading admin data...
+    </p>
+  </div>
+</div>
+  );
+}
+
   return (
     <AdminDataContext.Provider
       value={{

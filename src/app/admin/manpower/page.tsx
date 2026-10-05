@@ -17,7 +17,7 @@ export default function AdminManpowerPage() {
   //   );
 
   //   const [complaints, setComplaints] = useState(adminComplaintData.complaints);
-  const { manpower, setManpower, complaints } = useAdminData();
+  const { manpower, setManpower, complaints, setComplaints } = useAdminData();
 
   const handleAddManpower = (data: ManpowerFormData) => {
     const newManpower: Manpower = {
@@ -34,6 +34,13 @@ export default function AdminManpowerPage() {
   };
 
   const handleUpdateStatus = (id: number, status: Manpower["status"]) => {
+    if (status === "available" && hasActiveComplaints(id, complaints)) {
+      toast.error(
+        "This member has active complaints and cannot be marked available.",
+      );
+      return;
+    }
+
     setManpower((currentManpower) =>
       currentManpower.map((person) =>
         person.id === id ? { ...person, status } : person,
@@ -52,6 +59,14 @@ export default function AdminManpowerPage() {
     setManpower((currentManpower) =>
       currentManpower.filter((person) => person.id !== manpowerId),
     );
+
+    const updatedComplaints = complaints.map((complaint) =>
+      complaint.assignedManpowerId === manpowerId
+        ? { ...complaint, assignedManpowerId: undefined }
+        : complaint,
+    );
+
+    setComplaints(updatedComplaints);
 
     toast.success("Manpower member deleted successfully.");
   };
